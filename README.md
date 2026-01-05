@@ -51,6 +51,25 @@ x-api-key: YOUR_API_KEY
 - `GET /app/3.0/projects/{projectId}/upload` - Get upload URLs
 - `POST /app/3.0/projects/{projectId}/clipCompleteUpload` - Complete clip upload
 
+## Quick Start
+
+A React app for browsing project clips, viewing videos, and uploading content.
+
+### Prerequisites
+
+- Node.js 18+
+
+### Run the App
+
+```bash
+git clone https://github.com/anthropics/com-cinebody-quickstart-docs.git
+cd com-cinebody-quickstart-docs/app
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and enter your API key to connect.
+
 ## Code Examples
 
 Examples are provided in three formats:
@@ -59,35 +78,20 @@ Examples are provided in three formats:
 - **Python** - `examples/python/` - Uses requests library
 - **cURL** - `examples/curl/examples.sh` - Command-line examples
 
-## Quick Start
-
-### 1. Set your API key
+### Running Examples
 
 ```bash
+# Set your API key
 export CINEBODY_API_KEY="your-api-key-here"
-```
 
-### 2. Run an example
+# TypeScript
+cd examples/javascript && npm install && npx ts-node projects.ts
 
-**TypeScript:**
-```bash
-cd examples/javascript
-npm install
-npx ts-node projects.ts
-```
+# Python
+cd examples/python && pip install requests && python projects.py
 
-**Python:**
-```bash
-cd examples/python
-pip install requests
-python projects.py
-```
-
-**cURL:**
-```bash
-cd examples/curl
-chmod +x examples.sh
-./examples.sh
+# cURL
+cd examples/curl && chmod +x examples.sh && ./examples.sh
 ```
 
 ## TypeScript Types
