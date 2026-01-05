@@ -1,0 +1,23 @@
+{
+  "name": "cinebody-api-examples",
+  "version": "1.0.0",
+  "description": "Cinebody API v3 TypeScript examples",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "organizations": "npx ts-node organizations.ts",
+    "teams": "npx ts-node teams.ts",
+    "projects": "npx ts-node projects.ts",
+    "clips": "npx ts-node clips.ts",
+    "uploads": "npx ts-node uploads.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
