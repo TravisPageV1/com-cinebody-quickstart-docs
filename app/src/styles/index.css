@@ -120,9 +120,9 @@ body {
 .app-header {
   background: #1a1a1a;
   padding: 16px 24px;
+  padding-right: 70px; /* Space for hamburger menu */
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
   border-bottom: 1px solid #333;
@@ -157,17 +157,18 @@ body {
 
 .refresh-button {
   padding: 8px 12px;
-  background: #333;
+  background: transparent;
   color: #fff;
-  border: none;
+  border: 1px solid #555;
   border-radius: 6px;
   font-size: 16px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .refresh-button:hover:not(:disabled) {
-  background: #444;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #888;
 }
 
 .refresh-button:disabled {
@@ -213,11 +214,15 @@ body {
 }
 
 .logout-button {
-  background: #dc2626 !important;
+  background: transparent !important;
+  border: 1px solid #dc2626 !important;
+  color: #dc2626 !important;
 }
 
 .logout-button:hover {
-  background: #b91c1c !important;
+  background: rgba(220, 38, 38, 0.1) !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
 }
 
 /* Project Info */
@@ -667,11 +672,13 @@ body {
 @media (max-width: 768px) {
   .app-header {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
+    padding-right: 70px;
   }
 
   .header-controls {
     flex-wrap: wrap;
+    width: 100%;
   }
 
   .header-controls input {
@@ -679,6 +686,11 @@ body {
   }
 
   .header-controls button {
+    flex: 1;
+  }
+
+  .project-select {
+    min-width: unset;
     flex: 1;
   }
 
