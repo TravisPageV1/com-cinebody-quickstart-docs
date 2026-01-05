@@ -4,7 +4,7 @@ import { ClipCard } from './ClipCard';
 
 interface ClipGridProps {
   clips: MediaFile[];
-  sentinelRef?: React.RefObject<HTMLDivElement | null>;
+  sentinelRef?: React.RefObject<HTMLDivElement>;
   loading?: boolean;
   hasMore?: boolean;
   orientation?: 'horizontal' | 'vertical';

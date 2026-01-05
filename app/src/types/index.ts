@@ -37,6 +37,12 @@ export interface MediaFile {
   updatedAt: string;
 }
 
+export interface ProjectUserCounts {
+  total: number;
+  admins?: number;
+  regular?: number;
+}
+
 export interface Project {
   id: string;
   teamId: string;
@@ -46,6 +52,7 @@ export interface Project {
   joinCode: string;
   orientation: ProjectOrientation;
   status: ProjectStatus;
+  userCounts?: ProjectUserCounts;
   createdAt: string;
   updatedAt: string;
 }

@@ -1,3 +1,107 @@
+/* ===========================================
+   CSS Variables - Customize your theme here
+   =========================================== */
+
+/* Dark theme (default) */
+:root,
+[data-theme="dark"] {
+  /* Background colors */
+  --color-bg: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-surface-hover: #333;
+  --color-surface-active: #444;
+
+  /* Border colors */
+  --color-border: #333;
+  --color-border-light: #444;
+  --color-border-muted: #555;
+
+  /* Brand colors */
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-accent: #3dbcf1;
+  --color-accent-hover: #2aa8dc;
+
+  /* Status colors */
+  --color-error: #dc2626;
+  --color-error-hover: #b91c1c;
+  --color-error-light: #ef4444;
+  --color-success: #22c55e;
+  --color-success-hover: #16a34a;
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+
+  /* Text colors */
+  --color-text: #ffffff;
+  --color-text-muted: #888888;
+  --color-text-dim: #666666;
+
+  /* Overlay */
+  --color-overlay: rgba(0, 0, 0, 0.3);
+  --color-overlay-heavy: rgba(0, 0, 0, 0.6);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  /* Background colors */
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-hover: #e5e5e5;
+  --color-surface-active: #d4d4d4;
+
+  /* Border colors */
+  --color-border: #e0e0e0;
+  --color-border-light: #d0d0d0;
+  --color-border-muted: #c0c0c0;
+
+  /* Brand colors (same) */
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-accent: #0ea5e9;
+  --color-accent-hover: #0284c7;
+
+  /* Status colors (same) */
+  --color-error: #dc2626;
+  --color-error-hover: #b91c1c;
+  --color-error-light: #ef4444;
+  --color-success: #22c55e;
+  --color-success-hover: #16a34a;
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+
+  /* Text colors */
+  --color-text: #171717;
+  --color-text-muted: #525252;
+  --color-text-dim: #737373;
+
+  /* Overlay */
+  --color-overlay: rgba(0, 0, 0, 0.2);
+  --color-overlay-heavy: rgba(0, 0, 0, 0.4);
+}
+
+/* Shared variables (theme-independent) */
+:root {
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Transitions */
+  --transition-fast: 0.2s;
+  --transition-normal: 0.3s;
+}
+
+/* ===========================================
+   Base Styles
+   =========================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,24 +111,26 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
     Ubuntu, Cantarell, sans-serif;
-  background: #0f0f0f;
-  color: #ffffff;
+  background: var(--color-bg);
+  color: var(--color-text);
   min-height: 100vh;
 }
 
-/* Login */
+/* ===========================================
+   Login
+   =========================================== */
 .login-container {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 20px;
+  padding: var(--spacing-lg);
 }
 
 .login-box {
-  background: #1a1a1a;
-  padding: 40px;
-  border-radius: 12px;
+  background: var(--color-surface);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
   text-align: center;
   max-width: 400px;
   width: 100%;
@@ -32,82 +138,88 @@ body {
 
 .login-box h1 {
   margin-bottom: 10px;
-  color: #fff;
+  color: var(--color-text);
 }
 
 .login-box p {
-  color: #888;
-  margin-bottom: 24px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-lg);
 }
 
 .login-box input {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #333;
-  border-radius: 8px;
-  background: #0f0f0f;
-  color: #fff;
+  padding: 12px var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 16px;
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-md);
 }
 
 .login-box button {
   width: 100%;
-  padding: 12px 24px;
-  background: #3b82f6;
-  color: #fff;
+  padding: 12px var(--spacing-lg);
+  background: var(--color-primary);
+  color: var(--color-text);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-size: 16px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--transition-fast);
 }
 
 .login-box button:hover {
-  background: #2563eb;
+  background: var(--color-primary-hover);
 }
 
-/* App Layout */
+/* ===========================================
+   App Layout
+   =========================================== */
 .app {
   min-height: 100vh;
   position: relative;
 }
 
-/* Drawer Toggle */
+/* ===========================================
+   Drawer Toggle
+   =========================================== */
 .drawer-toggle {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
   z-index: 1001;
   width: 44px;
   height: 44px;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 8px;
-  color: #fff;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
   font-size: 20px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, transform 0.2s;
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
 .drawer-toggle:hover {
-  background: #333;
+  background: var(--color-surface-hover);
   transform: scale(1.05);
 }
 
-/* Drawer */
+/* ===========================================
+   Drawer
+   =========================================== */
 .drawer {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  background: #0f0f0f;
+  background: var(--color-bg);
   z-index: 1000;
   transform: translateY(-100%);
-  transition: transform 0.3s ease-in-out;
+  transition: transform var(--transition-normal) ease-in-out;
   max-height: 80vh;
   overflow-y: auto;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
@@ -117,15 +229,18 @@ body {
   transform: translateY(0);
 }
 
+/* ===========================================
+   App Header
+   =========================================== */
 .app-header {
-  background: #1a1a1a;
-  padding: 16px 24px;
+  background: var(--color-surface);
+  padding: var(--spacing-md) var(--spacing-lg);
   padding-right: 70px; /* Space for hamburger menu */
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--spacing-md);
   flex-wrap: wrap;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .app-header h1 {
@@ -135,16 +250,16 @@ body {
 
 .header-controls {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-sm);
   align-items: center;
 }
 
 .project-select {
-  padding: 8px 12px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #0f0f0f;
-  color: #fff;
+  padding: var(--spacing-sm) 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 14px;
   min-width: 250px;
   cursor: pointer;
@@ -155,102 +270,111 @@ body {
   cursor: not-allowed;
 }
 
-.refresh-button {
-  padding: 8px 12px;
-  background: transparent;
-  color: #fff;
-  border: 1px solid #555;
-  border-radius: 6px;
-  font-size: 16px;
+/* Header buttons base style */
+.header-controls button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
-.refresh-button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #888;
-}
-
-.refresh-button:disabled {
+.header-controls button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* Refresh button - outlined */
+.refresh-button {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-muted);
+  font-size: 16px;
+}
+
+.refresh-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-text-muted);
+}
+
+/* Logout button - outlined danger */
+.logout-button {
+  background: transparent;
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.logout-button:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: var(--color-error-light);
+  color: var(--color-error-light);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-muted);
+  font-size: 16px;
+  min-width: 38px;
+}
+
+.theme-toggle:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-text-muted);
+}
+
+[data-theme="light"] .theme-toggle:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
 .select-project-message {
   text-align: center;
-  padding: 80px 20px;
-  color: #666;
+  padding: 80px var(--spacing-lg);
+  color: var(--color-text-dim);
   font-size: 18px;
 }
 
 .header-controls input {
-  padding: 8px 12px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #0f0f0f;
-  color: #fff;
+  padding: var(--spacing-sm) 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 14px;
   width: 280px;
 }
 
-.header-controls button {
-  padding: 8px 16px;
-  background: #3b82f6;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.header-controls button:hover {
-  background: #2563eb;
-}
-
-.header-controls button:disabled {
-  background: #333;
-  cursor: not-allowed;
-}
-
-.logout-button {
-  background: transparent !important;
-  border: 1px solid #dc2626 !important;
-  color: #dc2626 !important;
-}
-
-.logout-button:hover {
-  background: rgba(220, 38, 38, 0.1) !important;
-  border-color: #ef4444 !important;
-  color: #ef4444 !important;
-}
-
-/* Project Info */
+/* ===========================================
+   Project Info
+   =========================================== */
 .project-info {
-  padding: 20px 24px;
-  background: #1a1a1a;
-  border-bottom: 1px solid #333;
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .project-info h2 {
   font-size: 24px;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .project-info p {
-  color: #888;
-  margin-bottom: 8px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
 }
 
 .clip-count {
   font-size: 14px;
-  color: #666;
+  color: var(--color-text-dim);
 }
 
-/* Error Banner */
+/* ===========================================
+   Error Banner
+   =========================================== */
 .error-banner {
-  background: #dc2626;
-  padding: 12px 24px;
+  background: var(--color-error);
+  padding: 12px var(--spacing-lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -259,82 +383,29 @@ body {
 .error-banner button {
   padding: 6px 12px;
   background: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  color: var(--color-text);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
-/* Auto Advance Controls */
-.auto-advance-controls {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.slideshow-toggle {
-  padding: 10px 20px;
-  background: #22c55e;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.slideshow-toggle:hover {
-  background: #16a34a;
-}
-
-.slideshow-toggle.playing {
-  background: #f59e0b;
-}
-
-.slideshow-toggle.playing:hover {
-  background: #d97706;
-}
-
-.interval-selector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.interval-selector label {
-  color: #888;
-  font-size: 14px;
-}
-
-.interval-selector select {
-  padding: 8px 12px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #0f0f0f;
-  color: #fff;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.slideshow-status {
-  color: #888;
-  font-size: 14px;
-}
-
-/* Toolbar */
+/* ===========================================
+   Toolbar
+   =========================================== */
 .toolbar {
-  padding: 16px 24px;
-  background: #1a1a1a;
-  border-bottom: 1px solid #333;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--spacing-md);
 }
 
-/* View Controls */
+/* ===========================================
+   View Controls
+   =========================================== */
 .view-controls {
   display: flex;
   align-items: center;
@@ -344,29 +415,29 @@ body {
 .control-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .control-label {
-  color: #888;
+  color: var(--color-text-muted);
   font-size: 13px;
   font-weight: 500;
 }
 
 .button-group {
   display: flex;
-  gap: 4px;
+  gap: var(--spacing-xs);
 }
 
 .icon-button,
 .text-button {
   padding: 6px 10px;
-  background: #333;
-  color: #888;
-  border: 1px solid #444;
-  border-radius: 4px;
+  background: var(--color-surface-hover);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--transition-fast);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -374,15 +445,15 @@ body {
 
 .icon-button:hover,
 .text-button:hover {
-  background: #444;
-  color: #fff;
+  background: var(--color-surface-active);
+  color: var(--color-text);
 }
 
 .icon-button.active,
 .text-button.active {
-  background: #3b82f6;
-  border-color: #3b82f6;
-  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .text-button {
@@ -391,7 +462,9 @@ body {
   padding: 6px 12px;
 }
 
-/* Speed Control */
+/* ===========================================
+   Speed Control
+   =========================================== */
 .speed-control {
   display: flex;
   align-items: center;
@@ -403,7 +476,7 @@ body {
   height: 6px;
   -webkit-appearance: none;
   appearance: none;
-  background: #333;
+  background: var(--color-surface-hover);
   border-radius: 3px;
   cursor: pointer;
 }
@@ -413,7 +486,7 @@ body {
   appearance: none;
   width: 16px;
   height: 16px;
-  background: #3dbcf1;
+  background: var(--color-accent);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -421,19 +494,21 @@ body {
 .speed-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  background: #3dbcf1;
+  background: var(--color-accent);
   border-radius: 50%;
   cursor: pointer;
   border: none;
 }
 
 .speed-value {
-  color: #888;
+  color: var(--color-text-muted);
   font-size: 13px;
   min-width: 40px;
 }
 
-/* Main Content */
+/* ===========================================
+   Main Content
+   =========================================== */
 .main-content {
   min-height: 100vh;
   display: flex;
@@ -449,39 +524,118 @@ body {
 .clips-heading {
   font-size: 48px;
   font-weight: 700;
-  margin-bottom: 16px;
-  color: #fff;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
 }
 
 .clips-subheading {
   font-size: 18px;
-  color: #888;
-  margin-bottom: 40px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xl);
 }
 
 .clips-subheading strong {
-  color: #3dbcf1;
+  color: var(--color-accent);
 }
 
 .start-filming-button {
   display: inline-block;
   padding: 14px 32px;
-  background: #3dbcf1;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 8px;
-  margin-bottom: 40px;
-  transition: background 0.2s, transform 0.2s;
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
 .start-filming-button:hover {
-  background: #2aa8dc;
+  background: var(--color-accent-hover);
   transform: scale(1.05);
 }
 
-/* Clip Slider */
+/* Upload Button */
+.clips-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.upload-button-container {
+  position: relative;
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  min-width: 160px;
+}
+
+.upload-button:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-text);
+  transform: scale(1.05);
+}
+
+.upload-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.upload-button.uploading {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.upload-button.success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.upload-button.error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.upload-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+.upload-error {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-error);
+  color: var(--color-text);
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* ===========================================
+   Clip Slider
+   =========================================== */
 .clip-slider-container {
   width: 100%;
   overflow: hidden;
@@ -494,7 +648,7 @@ body {
 
 .clip-slider-track {
   display: flex;
-  gap: 16px;
+  gap: var(--spacing-md);
   animation: slide 30s linear infinite;
   width: max-content;
 }
@@ -519,17 +673,19 @@ body {
 
 .clip-grid-empty {
   text-align: center;
-  padding: 60px 20px;
-  color: #666;
+  padding: 60px var(--spacing-lg);
+  color: var(--color-text-dim);
 }
 
-/* Clip Card */
+/* ===========================================
+   Clip Card
+   =========================================== */
 .clip-card {
-  background: #1a1a1a;
-  border-radius: 8px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   border: 2px solid transparent;
 }
 
@@ -540,7 +696,7 @@ body {
 
 .clip-thumbnail {
   position: relative;
-  background: #0f0f0f;
+  background: var(--color-bg);
   overflow: hidden;
 }
 
@@ -556,7 +712,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #444;
+  color: var(--color-border-light);
   font-size: 14px;
 }
 
@@ -574,9 +730,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--color-overlay);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--transition-fast);
 }
 
 .clip-thumbnail:hover .clip-play-overlay {
@@ -593,7 +749,7 @@ body {
   justify-content: center;
   font-size: 20px;
   color: #000;
-  transition: transform 0.2s;
+  transition: transform var(--transition-fast);
 }
 
 .clip-thumbnail:hover .play-icon {
@@ -609,17 +765,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-overlay-heavy);
 }
 
 .clip-error {
   position: absolute;
   bottom: 40px;
-  left: 8px;
-  right: 8px;
+  left: var(--spacing-sm);
+  right: var(--spacing-sm);
   background: rgba(239, 68, 68, 0.9);
   padding: 6px 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   text-align: center;
 }
@@ -630,16 +786,18 @@ body {
 
 .clip-duration {
   position: absolute;
-  bottom: 8px;
-  right: 8px;
+  bottom: var(--spacing-sm);
+  right: var(--spacing-sm);
   background: rgba(0, 0, 0, 0.8);
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 500;
 }
 
-/* Loading & Scroll */
+/* ===========================================
+   Loading & Scroll
+   =========================================== */
 .scroll-sentinel {
   height: 1px;
 }
@@ -649,15 +807,15 @@ body {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 40px 20px;
-  color: #888;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  color: var(--color-text-muted);
 }
 
 .spinner {
   width: 24px;
   height: 24px;
-  border: 3px solid #333;
-  border-top-color: #3b82f6;
+  border: 3px solid var(--color-surface-hover);
+  border-top-color: var(--color-primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -668,7 +826,9 @@ body {
   }
 }
 
-/* Responsive */
+/* ===========================================
+   Responsive
+   =========================================== */
 @media (max-width: 768px) {
   .app-header {
     flex-direction: column;

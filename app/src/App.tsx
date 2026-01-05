@@ -5,12 +5,22 @@ import { useClips } from './hooks/useClips';
 import { useInfiniteScroll } from './hooks/useInfiniteScroll';
 import { ClipGrid } from './components/ClipGrid';
 import { ViewControls } from './components/ViewControls';
+import { UploadButton } from './components/UploadButton';
 import './styles/index.css';
+
+type Theme = 'light' | 'dark';
+
+function getInitialTheme(): Theme {
+  const saved = localStorage.getItem('cinebody_theme');
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
 
 export default function App() {
   const [apiKeyInput, setApiKeyInput] = useState(getApiKey() || '');
   const [isAuthenticated, setIsAuthenticated] = useState(!!getApiKey());
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   // Projects list
   const [projects, setProjects] = useState<Project[]>([]);
@@ -34,6 +44,16 @@ export default function App() {
     hasMore: pagination.hasMore,
     loading,
   });
+
+  // Apply theme to document
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('cinebody_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(t => t === 'dark' ? 'light' : 'dark');
+  }, []);
 
   // Fetch projects when authenticated
   const fetchProjects = useCallback(async () => {
@@ -157,6 +177,13 @@ export default function App() {
             >
               ↻
             </button>
+            <button
+              onClick={toggleTheme}
+              className="theme-toggle"
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? '☀️' : '🌙'}
+            </button>
             <button className="logout-button" onClick={handleLogout}>
               Logout
             </button>
@@ -228,7 +255,13 @@ export default function App() {
         <div className="clips-section">
           <h1 className="clips-heading">This month's clips</h1>
           <p className="clips-subheading">
-            This month we have captured{' '}
+            {project?.userCounts?.total ? (
+              <>
+                <strong>{project.userCounts.total.toLocaleString()}</strong> filmers have captured{' '}
+              </>
+            ) : (
+              <>This month we have captured{' '}</>
+            )}
             <strong>
               {clips.reduce((total, clip) => {
                 const duration = clip.duration || clip.lengthSeconds || 0;
@@ -238,14 +271,20 @@ export default function App() {
             seconds of content! Click below to contribute yours
           </p>
           {project && (
-            <a
-              href={`https://cinebody.app.link/sign-up?join_code=${project.joinCode}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="start-filming-button"
-            >
-              Start Filming
-            </a>
+            <div className="clips-buttons">
+              <a
+                href={`https://cinebody.app.link/sign-up?join_code=${project.joinCode}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="start-filming-button"
+              >
+                Start Filming
+              </a>
+              <UploadButton
+                projectId={project.id}
+                onUploadComplete={() => loadClips(project.id)}
+              />
+            </div>
           )}
           <ClipGrid
             clips={clips}

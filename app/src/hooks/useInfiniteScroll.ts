@@ -12,8 +12,8 @@ export function useInfiniteScroll({
   hasMore,
   loading,
   threshold = 200,
-}: UseInfiniteScrollOptions): React.RefObject<HTMLDivElement | null> {
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+}: UseInfiniteScrollOptions): React.RefObject<HTMLDivElement> {
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef(onLoadMore);
   const hasMoreRef = useRef(hasMore);
   const loadingRef = useRef(loading);
