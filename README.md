@@ -1,55 +1,6 @@
 # Cinebody API v3 Quickstart
 
-Client code examples for the Cinebody API v3.
-
-## Base URLs
-
-| Environment | URL |
-|-------------|-----|
-| Production | `https://app-api.cinebody.com` |
-| Staging | `https://stage-app-api.cinebody.com` |
-
-## Authentication
-
-All API requests require an API key. Include it in the request headers:
-
-```
-x-api-key: YOUR_API_KEY
-```
-
-**Important:** Your API key should only be used from server-side environments. Never expose it in frontend applications.
-
-## API Endpoints Overview
-
-### Organizations
-- `GET /app/3.0/organizations` - List organizations
-- `GET /app/3.0/organizations/{id}` - Get organization details
-- `GET /app/3.0/organizations/{id}/storage` - Get storage info
-- `GET /app/3.0/organizations/{id}/stats` - Get organization stats
-
-### Teams
-- `GET /app/3.0/teams` - List teams
-- `POST /app/3.0/organizations/{orgId}/teams` - Create team
-- `GET /app/3.0/teams/{id}` - Get team details
-- `PATCH /app/3.0/teams/{id}` - Update team
-- `DELETE /app/3.0/teams/{id}` - Delete team
-
-### Projects
-- `GET /app/3.0/projects` - List projects
-- `POST /app/3.0/projects` - Create project
-- `GET /app/3.0/projects/{id}` - Get project details
-- `PATCH /app/3.0/projects/{id}` - Update project
-- `DELETE /app/3.0/projects/{id}` - Delete project
-
-### Clips & Media
-- `GET /app/3.0/projects/{projectId}/clips` - List project clips
-- `GET /app/3.0/mediaFiles/{id}/download` - Download media file
-- `PATCH /app/3.0/mediaFiles/{id}` - Update media file
-- `DELETE /app/3.0/mediaFiles/{id}` - Delete media file
-
-### Uploads
-- `GET /app/3.0/projects/{projectId}/upload` - Get upload URLs
-- `POST /app/3.0/projects/{projectId}/clipCompleteUpload` - Complete clip upload
+Client code examples and demo app for the Cinebody API v3.
 
 ## Quick Start
 
@@ -62,13 +13,64 @@ A React app for browsing project clips, viewing videos, and uploading content.
 ### Run the App
 
 ```bash
-git clone https://github.com/anthropics/com-cinebody-quickstart-docs.git
+git clone https://github.com/TravisPageV1/com-cinebody-quickstart-docs.git
 cd com-cinebody-quickstart-docs/app
 npm install
 npm run dev
 ```
 
 Open http://localhost:3000 and enter your API key to connect.
+
+---
+
+## API Reference
+
+### Base URLs
+
+| Environment | URL |
+|-------------|-----|
+| Production | `https://app-api.cinebody.com` |
+| Staging | `https://stage-app-api.cinebody.com` |
+
+### Authentication
+
+All API requests require an API key. Include it in the request headers:
+
+```
+x-api-key: YOUR_API_KEY
+```
+
+### Endpoints
+
+#### Organizations
+- `GET /app/3.0/organizations` - List organizations
+- `GET /app/3.0/organizations/{id}` - Get organization details
+- `GET /app/3.0/organizations/{id}/storage` - Get storage info
+- `GET /app/3.0/organizations/{id}/stats` - Get organization stats
+
+#### Teams
+- `GET /app/3.0/teams` - List teams
+- `POST /app/3.0/organizations/{orgId}/teams` - Create team
+- `GET /app/3.0/teams/{id}` - Get team details
+- `PATCH /app/3.0/teams/{id}` - Update team
+- `DELETE /app/3.0/teams/{id}` - Delete team
+
+#### Projects
+- `GET /app/3.0/projects` - List projects
+- `POST /app/3.0/projects` - Create project
+- `GET /app/3.0/projects/{id}` - Get project details
+- `PATCH /app/3.0/projects/{id}` - Update project
+- `DELETE /app/3.0/projects/{id}` - Delete project
+
+#### Clips & Media
+- `GET /app/3.0/projects/{projectId}/clips` - List project clips
+- `GET /app/3.0/mediaFiles/{id}/download` - Download media file
+- `PATCH /app/3.0/mediaFiles/{id}` - Update media file
+- `DELETE /app/3.0/mediaFiles/{id}` - Delete media file
+
+#### Uploads
+- `GET /app/3.0/projects/{projectId}/upload` - Get upload URLs
+- `POST /app/3.0/projects/{projectId}/clipCompleteUpload` - Complete clip upload
 
 ## Code Examples
 
