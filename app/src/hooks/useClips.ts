@@ -55,7 +55,7 @@ export function useClips(): UseClipsResult {
       });
 
       // Handle different response structures
-      const newClips = response.mediaFiles || (response as any).clips || [];
+      const newClips = response.mediaFiles || response.clips || [];
       const total = response.count || 0;
       const hasMore = newClips.length < total;
 
@@ -93,7 +93,7 @@ export function useClips(): UseClipsResult {
     })
       .then((response) => {
         // Handle different response structures
-        const newClips = response.mediaFiles || (response as any).clips || [];
+        const newClips = response.mediaFiles || response.clips || [];
         const total = response.count || 0;
         const updatedClips = [...clipsRef.current, ...newClips];
         const hasMore = updatedClips.length < total;

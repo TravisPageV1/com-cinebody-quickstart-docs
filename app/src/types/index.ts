@@ -19,6 +19,7 @@ export interface MediaFile {
   contentType: string;
   status: MediaFileStatus;
   duration?: number;
+  lengthSeconds?: number;
   fps?: MediaFileFps;
   quality?: MediaFileQuality;
   orientation?: MediaFileOrientation;
@@ -26,6 +27,12 @@ export interface MediaFile {
   lng?: number;
   shotAt?: string;
   thumbnailUrl?: string;
+  thumbnails?: string[];
+  thumbnail?: string;
+  playbackUrl?: string;
+  streamUrl?: string;
+  videoUrl?: string;
+  url?: string;
   createdAt: string;
   updatedAt: string;
 }

@@ -2,7 +2,7 @@
  * Cinebody API Client for Browser
  */
 
-import type { ClipsResponse, ProjectResponse, ProjectsResponse, DownloadResponse } from '../types';
+import type { ClipsResponse, ProjectResponse, ProjectsResponse } from '../types';
 
 // Use proxy in development to avoid CORS issues
 const BASE_URL = '/api';
@@ -72,9 +72,17 @@ export async function getProjectClips(
   return response;
 }
 
+interface DownloadUrlResponse {
+  downloadUrl?: string;
+  url?: string;
+  streamUrl?: string;
+  playbackUrl?: string;
+  signedUrl?: string;
+}
+
 export async function getDownloadUrl(mediaFileId: string): Promise<string> {
-  const response = await request<any>(
+  const response = await request<DownloadUrlResponse>(
     `/app/3.0/mediaFiles/${mediaFileId}/download`
   );
-  return response.downloadUrl || response.url || response.streamUrl || response.playbackUrl || response.signedUrl;
+  return response.downloadUrl || response.url || response.streamUrl || response.playbackUrl || response.signedUrl || '';
 }

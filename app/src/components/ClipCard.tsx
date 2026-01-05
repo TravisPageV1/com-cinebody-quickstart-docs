@@ -23,16 +23,14 @@ export function ClipCard({ clip, orientation = 'vertical', fillMode = 'cover' }:
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Get thumbnail - it's an array of thumbnail URLs
-  const clipAny = clip as any;
-  const thumbnails = clipAny.thumbnails;
-  const thumbnailUrl = Array.isArray(thumbnails) && thumbnails.length > 0
-    ? thumbnails[0]
-    : clip.thumbnailUrl || clipAny.thumbnail;
+  const thumbnailUrl = Array.isArray(clip.thumbnails) && clip.thumbnails.length > 0
+    ? clip.thumbnails[0]
+    : clip.thumbnailUrl || clip.thumbnail;
 
   const aspectRatio = orientation === 'horizontal' ? '16 / 9' : '9 / 16';
 
   // Check for direct playback URL in clip object
-  const clipPlaybackUrl = clipAny.playbackUrl || clipAny.streamUrl || clipAny.videoUrl || clipAny.url;
+  const clipPlaybackUrl = clip.playbackUrl || clip.streamUrl || clip.videoUrl || clip.url;
 
   const handlePlay = async () => {
     if (isPlaying) {
@@ -112,7 +110,7 @@ export function ClipCard({ clip, orientation = 'vertical', fillMode = 'cover' }:
               </div>
             )}
             {error && <div className="clip-error">{error}</div>}
-            <div className="clip-duration">{formatDuration(clip.duration || (clip as any).lengthSeconds)}</div>
+            <div className="clip-duration">{formatDuration(clip.duration || clip.lengthSeconds)}</div>
           </>
         )}
       </div>

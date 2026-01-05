@@ -231,7 +231,7 @@ export default function App() {
             This month we have captured{' '}
             <strong>
               {clips.reduce((total, clip) => {
-                const duration = clip.duration || (clip as any).lengthSeconds || 0;
+                const duration = clip.duration || clip.lengthSeconds || 0;
                 return total + duration;
               }, 0).toLocaleString()}
             </strong>{' '}
