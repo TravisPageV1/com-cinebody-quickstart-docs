@@ -34,6 +34,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     ...options,
+    cache: 'no-store', // Prevent caching - signed URLs expire
     headers: {
       'x-api-key': key,
       'Content-Type': 'application/json',
